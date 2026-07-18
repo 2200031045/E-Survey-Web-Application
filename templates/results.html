@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">{{ survey.title }} - Results</h2>
+
+    {% for question in questions %}
+    <div class="card mb-4 shadow">
+        <div class="card-body">
+            <h4>{{ question.question_text }}</h4>
+
+            <ul class="list-group mt-3">
+                {% for choice in question.choice_set.all %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    {{ choice.choice_text }}
+                    <span class="badge bg-primary rounded-pill">
+                        {{ choice.response_set.count }} Votes
+                    </span>
+                </li>
+                {% endfor %}
+            </ul>
+
+        </div>
+    </div>
+    {% endfor %}
+
+    <div class="text-center">
+        <a href="{% url 'survey_list' %}" class="btn btn-success">
+            Back to Surveys
+        </a>
+    </div>
+</div>
+
+{% endblock %}

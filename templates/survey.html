@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">Available Surveys</h2>
+
+    <div class="row">
+
+        {% for survey in surveys %}
+
+        <div class="col-md-6 mb-4">
+
+            <div class="card shadow-lg h-100">
+
+                <div class="card-body">
+
+                    <h4 class="card-title">
+                        {{ survey.title }}
+                    </h4>
+
+                    <p class="card-text">
+                        {{ survey.description }}
+                    </p>
+
+                    <a href="{% url 'take_survey' survey.id %}" class="btn btn-primary">
+                        Take Survey
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+            <div class="alert alert-warning text-center">
+                No surveys available.
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
